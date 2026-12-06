@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>idumych · Systems engineer</title>
+<meta name="description" content="Systems and OS engineer: GPU driver, compositor, kernel and ARM bring-up work merged into the Renku OS operating system, plus native C++ apps shipped on three platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfaf8; --surface: #ffffff; --text: #1b1d21; --muted: #5d6470;
+  --line: #e4e2dd; --accent: #1f5fbf; --accent-soft: #e8effa; --tag: #f1efea; --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121418; --surface: #1a1d23; --text: #e8e9ec; --muted: #9aa1ad;
+    --line: #2b2f37; --accent: #7fb0ff; --accent-soft: #1d2a40; --tag: #23272f; --on-accent: #0d1420;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+.kicker { font: 500 13px/1 "JetBrains Mono", monospace; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 14px 0 16px; letter-spacing: -.02em; }
+.lede { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0; }
+.cta { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.stat b { display: block; font-size: 28px; letter-spacing: -.02em; }
+.stat span { color: var(--muted); font-size: 14px; }
+section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.card ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.card li { margin: 4px 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag { font: 12.5px/1 "JetBrains Mono", monospace; background: var(--tag); color: var(--muted); padding: 5px 8px; border-radius: 6px; }
+.how { background: var(--accent-soft); border-radius: 12px; padding: 24px; }
+.how ol { margin: 12px 0 0; padding-left: 20px; }
+.how li { margin: 6px 0; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.project h3 { margin: 0 0 4px; font-size: 16px; }
+.project p { margin: 0; color: var(--muted); font-size: 14px; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; font-size: 15px; }
+.skills h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+.skills p { margin: 0; }
+footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .grid, .projects, .skills { grid-template-columns: 1fr; }
+  header.hero { padding-top: 48px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">idumych · Systems &amp; OS engineer</div>
+    <h1>I make operating systems run on real hardware, from GPU drivers to the desktop compositor.</h1>
+    <p class="lede">Kernel drivers, GPU command submission, a multi-threaded compositor and ARM phone bring-up, merged into the
+      <a href="https://github.com/RenkuOS/Source">Renku OS</a> operating system (an open-source fork of Haiku, the BeOS successor).
+      I work with AI coding agents and own the result: the design, the review, the hardware testing and the upstream merge.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+author%3Aidumych+is%3Amerged">98 merged pull requests</a>
+      <a class="btn" href="https://github.com/idumych">GitHub</a>
+      <a class="btn" href="https://idumych.github.io/renku-compositor-demos/">Compositor demo videos</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>98</b><span>PRs merged into the Renku OS kernel, drivers and app_server</span></div>
+      <div class="stat"><b>13</b><span>AMD GPU driver PRs: display, then acceleration up to a drawn triangle</span></div>
+      <div class="stat"><b>6</b><span>packages per release, each tested on its platform in CI or QEMU</span></div>
+      <div class="stat"><b>50+</b><span>public repositories: drivers, ports, apps, tooling</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Selected systems work</h2>
+    <p class="sub">All merged upstream between October and December 2026 unless marked otherwise.</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3>AMD GPU: from no acceleration to a triangle drawn by user space</h3>
+        <p>A render node for the <code>radeon_hd</code> driver on AMD GFX8 (Stoney Ridge), built so Mesa's radeonsi can run on it.</p>
+        <ul>
+          <li>Engine start-up in the kernel, per-client GPU virtual memory (VMIDs) and buffer objects</li>
+          <li>Command submission, fences signalled by interrupt, a page allocator for the GPU carve-out</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/740">Render node</a> ·
+              <a href="https://github.com/RenkuOS/Source/pull/748">first triangle</a> ·
+              <a href="https://github.com/idumych/mesa-renku">Mesa radeonsi port</a></li>
+        </ul>
+        <div class="tags"><span class="tag">C/C++</span><span class="tag">kernel driver</span><span class="tag">GPU VM</span><span class="tag">Mesa</span></div>
+      </div>
+
+      <div class="card">
+        <h3>A composited desktop for app_server</h3>
+        <p>Turned a window server that drew straight to the screen into a compositing one, without breaking existing apps.</p>
+        <ul>
+          <li><a href="https://github.com/RenkuOS/Source/pull/332">Window buffers and the compositor</a>, then
+              <a href="https://github.com/RenkuOS/Source/pull/450">banded compositing on several threads</a>, paced to the display</li>
+          <li>Rounded corners, shadows that follow them, glass, page flipping, direct-window passthrough</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/452">Wobbly windows</a> (a spring model) and
+              <a href="https://github.com/RenkuOS/Source/pull/439">screen rotation</a> with rotated touch input</li>
+        </ul>
+        <div class="tags"><span class="tag">graphics</span><span class="tag">multithreading</span><span class="tag">2D rendering</span></div>
+      </div>
+
+      <div class="card">
+        <h3>ARM64 phone bring-up: PinePhone (Allwinner A64)</h3>
+        <p>From the EFI loader to a touchscreen on real hardware.</p>
+        <ul>
+          <li>arm64 cache, ASID and EFI runtime fixes; a <a href="https://github.com/RenkuOS/Source/pull/577">workaround for the A64 timer erratum</a></li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/578">SD/MMC host driver</a>, Goodix touchscreen, panel brought up in the loader</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/581">SD image and QEMU scripts</a>; a phone UI in <a href="https://github.com/idumych/RenkuMobile">RenkuMobile</a></li>
+        </ul>
+        <div class="tags"><span class="tag">arm64</span><span class="tag">device tree</span><span class="tag">EFI</span><span class="tag">bring-up</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Laptop hardware: Wi-Fi, display, audio, input</h3>
+        <p>Drivers ported or written so the OS runs on Chromebooks and current laptops.</p>
+        <ul>
+          <li><a href="https://github.com/RenkuOS/Source/pull/200">Qualcomm QCA6174 Wi-Fi</a> through the FreeBSD compatibility layer, plus wpa_supplicant fixes</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/420">AMD Stoney Ridge display</a>, <a href="https://github.com/RenkuOS/Source/pull/433">Intel Alder Lake-N</a> with dual monitors</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/235">AMD ACP speaker driver</a>, <a href="https://github.com/RenkuOS/Source/pull/198">Elan I2C touchpad protocol</a></li>
+        </ul>
+        <div class="tags"><span class="tag">porting</span><span class="tag">FreeBSD compat</span><span class="tag">I2C</span><span class="tag">audio</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Kernel, memory and security</h3>
+        <p>Fixes found by running real workloads, and new kernel interfaces with tests.</p>
+        <ul>
+          <li><a href="https://github.com/RenkuOS/Source/pull/186"><code>restrict_syscalls()</code></a>, a per-process syscall filter, with a test suite</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/837">munmap() splitting an area</a>, a <a href="https://github.com/RenkuOS/Source/pull/903">slab allocator deadlock</a>, SCSI error reporting</li>
+          <li>In review: an <a href="https://github.com/RenkuOS/Source/pull/967">OOM killer</a>, <a href="https://github.com/RenkuOS/Source/pull/966">swap accounting fixes</a>, <a href="https://github.com/RenkuOS/Source/pull/978">scheduler burst penalties</a>, <a href="https://github.com/RenkuOS/Source/pull/964">growing a mounted BFS volume</a></li>
+        </ul>
+        <div class="tags"><span class="tag">VM</span><span class="tag">allocators</span><span class="tag">scheduling</span><span class="tag">filesystems</span></div>
+      </div>
+
+      <div class="card">
+        <h3>The Haiku API on Linux</h3>
+        <p><a href="https://github.com/idumych/hokku">Hokku</a>, my fork of Cosmoe, runs Be/Haiku API apps natively on Linux under X11 and Wayland.</p>
+        <ul>
+          <li>Fixes to node monitoring, attributes and queries so real apps behave the same as on Haiku</li>
+          <li>Ships my apps as AppImages for x86_64 and aarch64; a <a href="https://github.com/idumych/hokku-os">CachyOS respin</a> with a Be-style desktop</li>
+        </ul>
+        <div class="tags"><span class="tag">ABI/porting</span><span class="tag">Wayland</span><span class="tag">X11</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="how">
+      <h2>How I work: AI agents, human-owned results</h2>
+      <p class="sub" style="margin:0">Most of my commits are co-written with Claude Code, and the commit trailers say so. The agent writes code quickly; I'm responsible for what ships:</p>
+      <ol>
+        <li><b>Specs and boundaries.</b> I break hardware and kernel work into reviewable, bisectable commits, each with one purpose.</li>
+        <li><b>Verification on real targets.</b> Changes run on hardware (Chromebooks, a PinePhone) or in headless QEMU VMs driven by scripts: keyboard, mouse, screenshots, OCR and captured audio.</li>
+        <li><b>Release gates.</b> Every release is built from one commit, tested on each platform, and blocked until the evidence passes and a person approves.</li>
+        <li><b>Upstream merge.</b> Kernel and driver work goes to the project as pull requests and is merged by its maintainer; 98 so far.</li>
+      </ol>
+      <p style="margin:14px 0 0">I publish the process as reusable Claude Code skills:
+        <a href="https://github.com/idumych/beos-app-platforms">beos-app-platforms</a> (build, package and test across three OSes),
+        <a href="https://github.com/idumych/renku-driver-release">renku-driver-release</a> (port, hardware-test and upstream a driver) and
+        <a href="https://github.com/idumych/windowblinds-port">windowblinds-port</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Software I ship</h2>
+    <p class="sub">Native C++ applications with their own release pipelines: .hpkg for Haiku/Renku, AppImage for Linux, .deb for VitruvianOS.</p>
+    <div class="projects">
+      <div class="project"><h3><a href="https://github.com/idumych/Powergram">Powergram</a></h3><p>Native Telegram client on TDLib: voice notes, video, animated stickers, GIFs decoded with FFmpeg loaded at run time.</p></div>
+      <div class="project"><h3><a href="https://github.com/idumych/gobe-productive">Gobe Productive</a></h3><p>The BeOS office suite ported to Haiku, Renku OS and Linux from the original binaries.</p></div>
+      <div class="project"><h3><a href="https://github.com/idumych/power-theme">Power Theme</a></h3><p>Theme manager with window decorators and control looks built against each system's exact headers.</p></div>
+      <div class="project"><h3><a href="https://github.com/idumych/PowerDepot">PowerDepot</a></h3><p>Finds, installs and updates apps from package repositories and GitHub, GitLab and Codeberg releases.</p></div>
+      <div class="project"><h3><a href="https://github.com/idumych/vlc-reborn">VLC Reborn</a></h3><p>VLC for Haiku with its native interface and BBitmap video output back, without Qt.</p></div>
+      <div class="project"><h3><a href="https://github.com/idumych/awase">Awase</a></h3><p>A proposal for reproducible volunteer package builds: each package is built twice and ships only if both match.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" style="margin-top:16px">
+      <div><h3>Systems</h3><p>Kernel drivers, virtual memory, GPU command submission, interrupts, device tree and EFI, ARM64 bring-up, FreeBSD driver porting</p></div>
+      <div><h3>Graphics</h3><p>Compositing, window servers, 2D rendering, AMD GFX8, Mesa, Wayland and X11</p></div>
+      <div><h3>Languages and tools</h3><p>C, C++, Python, shell; QEMU/KVM, GitHub Actions, AppImage/deb/hpkg packaging, git, Claude Code</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Looking for systems, OS, driver or graphics engineering roles. Reach me through
+    <a href="https://github.com/idumych">github.com/idumych</a>.
+  </div>
+</footer>
+
+</body>
+</html>
