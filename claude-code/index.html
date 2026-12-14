@@ -400,7 +400,13 @@
     padding: 0 0 26px;
     position: relative;
   }
+  /* Pin the number to the narrow column and force every real child into the
+     content column. Without this, grid auto-flow drops each element after the
+     heading back into the 44px column and the paragraphs render one word wide. */
+  .pipeline > li > * { grid-column: 2; }
   .pipeline > li::before {
+    grid-column: 1;
+    grid-row: 1;
     content: counter(step, decimal-leading-zero);
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
