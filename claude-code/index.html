@@ -1369,7 +1369,22 @@ NT_GNU_BUILD_ID   559e71cb5d1f566d49366b11da2b22ce c720b4b2
         </li>
       </ul>
 
-      <h3>Installing the native port</h3>
+      <h3>Build it yourself</h3>
+      <p>
+        The tooling is at
+        <a href="https://github.com/idumych/claude-code-haiku">github.com/idumych/claude-code-haiku</a>.
+        It ships <strong>no Anthropic code</strong> &mdash; the built package contains Claude
+        Code itself, which is proprietary under Anthropic Terms, so you build from a copy you
+        are already entitled to and end up with the same <code>.hpkg</code> described here.
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">Build, install, run</div>
+        <pre><code>git clone https://github.com/idumych/claude-code-haiku
+cd claude-code-haiku
+sh tools/build.sh 2.1.337     # REV=n bumps the package revision</code></pre>
+      </div>
+
       <div class="codeblock">
         <div class="filename">Install and first run</div>
         <pre><code>pkgman install ./claude_code_337-2.1.337-2-x86_64.hpkg
