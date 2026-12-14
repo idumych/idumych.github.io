@@ -180,7 +180,7 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
         <li><b>Specs and boundaries.</b> I break hardware and kernel work into reviewable, bisectable commits, each with one purpose.</li>
         <li><b>Verification on real targets.</b> Changes run on hardware (Chromebooks, a PinePhone) or in headless QEMU VMs driven by scripts: keyboard, mouse, screenshots, OCR and captured audio.</li>
         <li><b>Release gates.</b> Every release is built from one commit, tested on each platform, and blocked until the evidence passes and a person approves.</li>
-        <li><b>Upstream merge.</b> Kernel and driver work goes to the project as pull requests and is merged by its maintainer; 123 so far.</li>
+        <li><b>Upstream merge.</b> Kernel and driver work goes to the project as pull requests and is merged by its maintainer; <span id="merged-count">123</span> so far.</li>
       </ol>
       <p style="margin:14px 0 0">I publish the process as reusable Claude Code skills:
         <a href="https://github.com/idumych/beos-app-platforms">beos-app-platforms</a> (build, package and test across three OSes),
@@ -224,5 +224,22 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
   </div>
 </footer>
 
+<script>
+// The merged-PR count above is kept current from GitHub's search API. The number
+// in the HTML is the fallback: if the request fails or is rate-limited, it stands.
+(function () {
+  var repos = ['RenkuOS/Source', 'RenkuOS/RenkuOSPorts', 'VitruvianOS/Vitruvian'];
+  var q = 'is:pr is:merged author:idumych ' + repos.map(function (r) { return 'repo:' + r; }).join(' ');
+  var url = 'https://api.github.com/search/issues?per_page=1&q=' + encodeURIComponent(q);
+  fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var n = d && d.total_count;
+      var el = document.getElementById('merged-count');
+      if (el && typeof n === 'number' && n > 0) el.textContent = String(n);
+    })
+    .catch(function () { /* keep the number already on the page */ });
+})();
+</script>
 </body>
 </html>
