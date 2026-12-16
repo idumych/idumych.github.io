@@ -78,12 +78,12 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
       <a href="https://github.com/RenkuOS/Source">Renku OS</a> operating system (an open-source fork of Haiku, the BeOS successor).
       I work with AI coding agents and own the result: the design, the review, the hardware testing and the upstream merge.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+author%3Aidumych+is%3Amerged">98 merged pull requests</a>
+      <a class="btn primary" href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+author%3Aidumych+is%3Amerged">120 merged pull requests</a>
       <a class="btn" href="https://github.com/idumych">GitHub</a>
       <a class="btn" href="https://idumych.github.io/renku-compositor-demos/">Compositor demo videos</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>98</b><span>PRs merged into the Renku OS kernel, drivers and app_server</span></div>
+      <div class="stat"><b>120</b><span>PRs merged into the Renku OS kernel, drivers and app_server</span></div>
       <div class="stat"><b>13</b><span>AMD GPU driver PRs: display, then acceleration up to a drawn triangle</span></div>
       <div class="stat"><b>6</b><span>packages per release, each tested on its platform in CI or QEMU</span></div>
       <div class="stat"><b>50+</b><span>public repositories: drivers, ports, apps, tooling</span></div>
@@ -130,7 +130,7 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
         <ul>
           <li>arm64 cache, ASID and EFI runtime fixes; a <a href="https://github.com/RenkuOS/Source/pull/577">workaround for the A64 timer erratum</a></li>
           <li><a href="https://github.com/RenkuOS/Source/pull/578">SD/MMC host driver</a>, Goodix touchscreen, panel brought up in the loader</li>
-          <li><a href="https://github.com/RenkuOS/Source/pull/581">SD image and QEMU scripts</a>; a phone UI in <a href="https://github.com/idumych/RenkuMobile">RenkuMobile</a></li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/581">SD image and QEMU scripts</a>; a phone UI in <a href="https://github.com/idumych/RenkuMobile">RenkuMobile</a>, which now <a href="https://github.com/idumych/RenkuMobile/pull/1">builds for arm64 and runs on the PinePhone</a></li>
         </ul>
         <div class="tags"><span class="tag">arm64</span><span class="tag">device tree</span><span class="tag">EFI</span><span class="tag">bring-up</span></div>
       </div>
@@ -151,10 +151,33 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
         <p>Fixes found by running real workloads, and new kernel interfaces with tests.</p>
         <ul>
           <li><a href="https://github.com/RenkuOS/Source/pull/186"><code>restrict_syscalls()</code></a>, a per-process syscall filter, with a test suite</li>
-          <li><a href="https://github.com/RenkuOS/Source/pull/837">munmap() splitting an area</a>, a <a href="https://github.com/RenkuOS/Source/pull/903">slab allocator deadlock</a>, SCSI error reporting</li>
-          <li>In review: an <a href="https://github.com/RenkuOS/Source/pull/967">OOM killer</a>, <a href="https://github.com/RenkuOS/Source/pull/966">swap accounting fixes</a>, <a href="https://github.com/RenkuOS/Source/pull/978">scheduler burst penalties</a>, <a href="https://github.com/RenkuOS/Source/pull/964">growing a mounted BFS volume</a></li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/837">munmap() splitting an area</a>, a <a href="https://github.com/RenkuOS/Source/pull/903">slab allocator deadlock</a>, <a href="https://github.com/RenkuOS/Source/pull/966">swap accounting and slot leaks</a>, <a href="https://github.com/RenkuOS/Source/pull/1144">busy pages moved when an area is cut</a>, SCSI error reporting</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/978">Scheduler penalties based on CPU bursts</a>, and <a href="https://github.com/RenkuOS/Source/pull/1115">low-memory requests that reach their handlers</a></li>
+          <li>In review: a <a href="https://github.com/RenkuOS/Source/pull/1136">fix for read() and write() corrupting data under memory pressure</a> (zeroed buffers, stale reads, doubled sizes), in the file cache and the VM, with a stress test</li>
+          <li>In review: an <a href="https://github.com/RenkuOS/Source/pull/1107">OOM killer</a> with a notification and a test; FIFO and pty end-of-file fixes (<a href="https://github.com/RenkuOS/Source/pull/1407">#1407</a>, <a href="https://github.com/RenkuOS/Source/pull/1408">#1408</a>) found while porting socat</li>
         </ul>
         <div class="tags"><span class="tag">VM</span><span class="tag">allocators</span><span class="tag">scheduling</span><span class="tag">filesystems</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Resizing partitions and growing BFS</h3>
+        <p>Partitions can be resized in the disk device manager, and a BFS volume can grow into the new space, offline or while mounted.</p>
+        <ul>
+          <li><a href="https://github.com/RenkuOS/Source/pull/963">Partition resizing in the disk device manager</a> and <a href="https://github.com/RenkuOS/Source/pull/964">growing a BFS volume</a>, mounted or not</li>
+          <li><a href="https://github.com/RenkuOS/Source/pull/965">Resize… in DriveSetup and <code>resizefs max</code></a></li>
+          <li>Tested in QEMU with GPT and MBR disks and power cuts during a grow, and on a Chromebook; in review</li>
+        </ul>
+        <div class="tags"><span class="tag">filesystems</span><span class="tag">BFS</span><span class="tag">partitioning</span></div>
+      </div>
+
+      <div class="card">
+        <h3>HiDPI: one interface scale for the whole desktop</h3>
+        <p>A user interface scale set in Appearance and applied live, without restarting apps. In review.</p>
+        <ul>
+          <li>A <a href="https://github.com/RenkuOS/Source/pull/1228">16-part series</a>, from the <a href="https://github.com/RenkuOS/Source/pull/1235">scale setting</a> through the Interface Kit, Tracker, Deskbar, the system apps, decorators and the control look</li>
+          <li>Fixes found on the way, sent on their own: a <a href="https://github.com/RenkuOS/Source/pull/1229">window freeze when fonts change</a>, a <a href="https://github.com/RenkuOS/Source/pull/1230">glyph cache keyed on the exact font size</a>, <a href="https://github.com/RenkuOS/Source/pull/1139">window tab corners at large fonts</a></li>
+        </ul>
+        <div class="tags"><span class="tag">app_server</span><span class="tag">Interface Kit</span><span class="tag">fonts</span></div>
       </div>
 
       <div class="card">
@@ -163,6 +186,8 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
         <ul>
           <li>Fixes to node monitoring, attributes and queries so real apps behave the same as on Haiku</li>
           <li>Ships my apps as AppImages for x86_64 and aarch64; a <a href="https://github.com/idumych/hokku-os">CachyOS respin</a> with a Be-style desktop</li>
+          <li>Reviewing a community <a href="https://github.com/idumych/hokku/pull/1">port to macOS with Cocoa</a>, checked against the Linux build and test suites</li>
+          <li>For <a href="https://github.com/VitruvianOS/Vitruvian">VitruvianOS</a> (a BeOS-like OS based on Linux): <a href="https://github.com/VitruvianOS/Vitruvian/pull/347">fixed a registrar crash</a> on messages over 40 KB, such as a large clipboard copy</li>
         </ul>
         <div class="tags"><span class="tag">ABI/porting</span><span class="tag">Wayland</span><span class="tag">X11</span></div>
       </div>
@@ -180,7 +205,7 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
         <li><b>Specs and boundaries.</b> I break hardware and kernel work into reviewable, bisectable commits, each with one purpose.</li>
         <li><b>Verification on real targets.</b> Changes run on hardware (Chromebooks, a PinePhone) or in headless QEMU VMs driven by scripts: keyboard, mouse, screenshots, OCR and captured audio.</li>
         <li><b>Release gates.</b> Every release is built from one commit, tested on each platform, and blocked until the evidence passes and a person approves.</li>
-        <li><b>Upstream merge.</b> Kernel and driver work goes to the project as pull requests and is merged by its maintainer; <span id="merged-count" style="cursor:help" title="Stored figure. The page replaces it with a live count from the GitHub API when that request succeeds.">123</span> so far.</li>
+        <li><b>Upstream merge.</b> Kernel and driver work goes to the project as pull requests and is merged by its maintainer; <span id="merged-count" style="cursor:help" title="Stored figure. The page replaces it with a live count from the GitHub API when that request succeeds.">130</span> so far.</li>
       </ol>
       <p style="margin:14px 0 0">I publish the process as reusable Claude Code skills:
         <a href="https://github.com/idumych/beos-app-platforms">beos-app-platforms</a> (build, package and test across three OSes),
@@ -195,7 +220,7 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
     <h2>Software I ship</h2>
     <p class="sub">Native C++ applications with their own release pipelines: .hpkg for Haiku/Renku, AppImage for Linux, .deb for VitruvianOS.</p>
     <div class="projects">
-      <div class="project"><h3><a href="https://github.com/idumych/Powergram">Powergram</a></h3><p>Native Telegram client on TDLib: voice notes, video, animated stickers, GIFs decoded with FFmpeg loaded at run time, and media that fetches itself up to a size you choose. <a href="https://github.com/idumych/Powergram/releases/tag/v0.2.19">0.2.19</a> ships for Haiku and Renku OS (x86_64 and <a href="https://github.com/idumych/Powergram/releases/tag/v0.2.19-arm64">arm64</a>), Linux and VitruvianOS.</p></div>
+      <div class="project"><h3><a href="https://github.com/idumych/Powergram">Powergram</a></h3><p>Native Telegram client on TDLib: voice notes, video, animated stickers, GIFs decoded with FFmpeg loaded at run time, and media that fetches itself up to a size you choose. <a href="https://github.com/idumych/Powergram/releases/tag/v0.2.20">0.2.20</a> adds forum topics and ships for Haiku and Renku OS (x86_64 and arm64), Linux and VitruvianOS. Community contributions are in review.</p></div>
       <div class="project"><h3><a href="https://idumych.github.io/claude-code/">Claude Code on Haiku</a></h3><p>Two ports of Claude Code for Renku OS: the JavaScript recovered out of upstream's Bun-compiled binary and repacked to run under native Node.js as an .hpkg, and the official Linux build in a VM bridged to Haiku's own tools and filesystem.</p></div>
       <div class="project"><h3><a href="https://github.com/idumych/gobe-productive">Gobe Productive</a></h3><p>The BeOS office suite ported to Haiku, Renku OS and Linux from the original binaries.</p></div>
       <div class="project"><h3><a href="https://github.com/idumych/power-theme">Power Theme</a></h3><p>Theme manager with window decorators and control looks built against each system's exact headers.</p></div>
