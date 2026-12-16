@@ -206,6 +206,7 @@ footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; }
         <li><b>Verification on real targets.</b> Changes run on hardware (Chromebooks, a PinePhone) or in headless QEMU VMs driven by scripts: keyboard, mouse, screenshots, OCR and captured audio.</li>
         <li><b>Release gates.</b> Every release is built from one commit, tested on each platform, and blocked until the evidence passes and a person approves.</li>
         <li><b>Upstream merge.</b> Kernel and driver work goes to the project as pull requests and is merged by its maintainer; <span id="merged-count" style="cursor:help" title="Stored figure. The page replaces it with a live count from the GitHub API when that request succeeds.">130</span> so far.</li>
+        <li><b>Maintaining.</b> I maintain <a href="https://github.com/idumych/hokku">Hokku</a> and <a href="https://github.com/idumych/Powergram">Powergram</a> and review the pull requests they get: I build and run each one, check it against the project's platforms and rules, ask for small, specific changes, and close what an existing change already covers, with credit to the author.</li>
       </ol>
       <p style="margin:14px 0 0">I publish the process as reusable Claude Code skills:
         <a href="https://github.com/idumych/beos-app-platforms">beos-app-platforms</a> (build, package and test across three OSes),
